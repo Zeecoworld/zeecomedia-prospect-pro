@@ -1,0 +1,23 @@
+[build]
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # The Supabase URL and anon key are public by design (they are sent to the browser), so do not flag them.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_ANON_KEY"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = ["@google/genai", "exceljs", "imapflow", "mailparser", "nodemailer", "postgres", "zod"]
+
+# Security headers for the dashboard. The CSP blocks inline scripts, which protects against
+# malicious text scraped from the web being run in your browser.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"

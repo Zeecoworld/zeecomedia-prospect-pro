@@ -1,0 +1,33 @@
+{
+  "name": "zeecomedia-outreach-cloud",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zeecomedia outreach agent: Netlify (dashboard + functions) with Supabase (Postgres + auth)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx test/selftest.ts && tsx test/ui.test.ts",
+    "import": "tsx scripts/import-xlsx.ts",
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@netlify/functions": "^4.0.0",
+    "exceljs": "^4.4.0",
+    "imapflow": "^1.0.0",
+    "mailparser": "^3.7.0",
+    "nodemailer": "^6.9.14",
+    "postgres": "^3.4.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.0",
+    "@types/jsdom": "^30.0.0",
+    "@types/mailparser": "^3.4.4",
+    "@types/node": "^20.14.0",
+    "@types/nodemailer": "^6.4.15",
+    "jsdom": "^31.2.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  }
+}
